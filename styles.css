@@ -1,16 +1,68 @@
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* ── Root palette ── */
+:root {
+  --accent:        #6C63FF;
+  --accent-light:  #EAE8FF;
+  --accent-dark:   #4B44CC;
+
+  --s1-color:      #3B82F6;
+  --s1-light:      #EFF6FF;
+  --s2-color:      #8B5CF6;
+  --s2-light:      #F5F3FF;
+
+  --pass-bg:       #D1FAE5;
+  --pass-text:     #065F46;
+  --fail-bg:       #FEE2E2;
+  --fail-text:     #991B1B;
+  --pending-bg:    #F3F4F6;
+  --pending-text:  #6B7280;
+
+  --green:         #059669;
+  --amber:         #D97706;
+  --red:           #DC2626;
+  --neutral:       #1F2937;
+
+  --bg:            #F8F7FF;
+  --surface:       #FFFFFF;
+  --border:        #E5E3FF;
+  --text-primary:  #1F2937;
+  --text-muted:    #6B7280;
+
+  --radius-sm:     6px;
+  --radius-md:     10px;
+  --radius-lg:     14px;
+}
+
+/* ── Base ── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  padding: 2rem;
+}
+
 /* ── Layout ── */
 .wrap {
-  font-family: var(--font-sans);
+  max-width: 900px;
+  margin: 0 auto;
   padding: 0.5rem 0;
 }
 
 .grid2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 18px;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
   .grid2 {
     grid-template-columns: 1fr;
   }
@@ -18,23 +70,36 @@
 
 /* ── Semester boxes ── */
 .semester-box {
-  border: 0.5px solid var(--color-border-tertiary);
-  border-radius: var(--border-radius-lg);
-  padding: 1rem;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem;
+  border: 1.5px solid var(--border);
+}
+
+.semester-box:first-child {
+  border-top: 4px solid var(--s1-color);
+}
+
+.semester-box:last-child {
+  border-top: 4px solid var(--s2-color);
 }
 
 .sem-title {
   font-size: 13px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  margin-bottom: 10px;
-  letter-spacing: 0.03em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
+
+.semester-box:first-child .sem-title { color: var(--s1-color); }
+.semester-box:last-child  .sem-title { color: var(--s2-color); }
 
 .sem-avg {
   font-size: 12px;
-  font-weight: 500;
-  padding: 6px 6px 0;
+  font-weight: 600;
+  padding: 8px 6px 0;
+  color: var(--text-muted);
 }
 
 /* ── Table ── */
@@ -45,82 +110,108 @@ table {
 }
 
 th {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  padding: 4px 6px;
-  border-bottom: 0.5px solid var(--color-border-tertiary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 5px 8px;
+  border-bottom: 1.5px solid var(--border);
   text-align: left;
 }
 
 td {
-  padding: 5px 6px;
-  border-bottom: 0.5px solid var(--color-border-tertiary);
-  color: var(--color-text-primary);
+  padding: 7px 8px;
+  border-bottom: 1px solid #F3F2FF;
+  color: var(--text-primary);
 }
 
 tr:last-child td {
   border-bottom: none;
 }
 
+tr:hover td {
+  background: #FAFAFE;
+}
+
 .coef-badge {
   font-size: 11px;
-  color: var(--color-text-secondary);
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
 }
 
 /* ── Input ── */
 input[type="number"] {
-  width: 58px;
-  padding: 3px 5px;
-  border: 0.5px solid var(--color-border-secondary);
-  border-radius: 6px;
-  background: var(--color-background-primary);
-  color: var(--color-text-primary);
+  width: 62px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-primary);
   font-size: 13px;
+  font-family: 'Inter', sans-serif;
   text-align: center;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+input[type="number"]:focus {
+  border-color: var(--accent);
+  background: var(--accent-light);
 }
 
 /* ── Result cards ── */
 .results {
-  margin-top: 1rem;
+  margin-top: 1.2rem;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
 .rcard {
-  background: var(--color-background-secondary);
-  border-radius: var(--border-radius-md);
-  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--border);
+  text-align: center;
 }
+
+.rcard:first-child  { border-top: 3px solid var(--s1-color); }
+.rcard:nth-child(2) { border-top: 3px solid var(--s2-color); }
+.rcard:last-child   { border-top: 3px solid var(--accent);   }
 
 .rlabel {
   font-size: 11px;
-  color: var(--color-text-secondary);
-  margin-bottom: 3px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
 }
 
 .rval {
-  font-size: 24px;
-  font-weight: 500;
+  font-size: 26px;
+  font-weight: 600;
 }
 
 /* ── Grade colors ── */
-.green   { color: #3B6D11; }
-.amber   { color: #854F0B; }
-.red     { color: #A32D2D; }
-.neutral { color: var(--color-text-primary); }
+.green   { color: var(--green); }
+.amber   { color: var(--amber); }
+.red     { color: var(--red);   }
+.neutral { color: var(--neutral); }
 
 /* ── Status bar ── */
 .status {
-  margin-top: 10px;
-  border-radius: var(--border-radius-md);
-  padding: 0.75rem 1rem;
+  margin-top: 12px;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.2rem;
   text-align: center;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
-.status.pass    { background: #EAF3DE; color: #27500A; }
-.status.fail    { background: #FCEBEB; color: #791F1F; }
-.status.pending { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.status.pass    { background: var(--pass-bg);    color: var(--pass-text);    }
+.status.fail    { background: var(--fail-bg);    color: var(--fail-text);    }
+.status.pending { background: var(--pending-bg); color: var(--pending-text); }
