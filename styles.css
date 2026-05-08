@@ -1,0 +1,126 @@
+/* ── Layout ── */
+.wrap {
+  font-family: var(--font-sans);
+  padding: 0.5rem 0;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Semester boxes ── */
+.semester-box {
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem;
+}
+
+.sem-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+
+.sem-avg {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 6px 0;
+}
+
+/* ── Table ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  padding: 4px 6px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  text-align: left;
+}
+
+td {
+  padding: 5px 6px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  color: var(--color-text-primary);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.coef-badge {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+/* ── Input ── */
+input[type="number"] {
+  width: 58px;
+  padding: 3px 5px;
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 6px;
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ── Result cards ── */
+.results {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.rcard {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 1rem;
+}
+
+.rlabel {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-bottom: 3px;
+}
+
+.rval {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+/* ── Grade colors ── */
+.green   { color: #3B6D11; }
+.amber   { color: #854F0B; }
+.red     { color: #A32D2D; }
+.neutral { color: var(--color-text-primary); }
+
+/* ── Status bar ── */
+.status {
+  margin-top: 10px;
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status.pass    { background: #EAF3DE; color: #27500A; }
+.status.fail    { background: #FCEBEB; color: #791F1F; }
+.status.pending { background: var(--color-background-secondary); color: var(--color-text-secondary); }
